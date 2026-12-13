@@ -1,0 +1,196 @@
+.ved-banner, .ved-ticket-note, .ved-rail {
+  --ved-ink: #edf2e8;
+  --ved-muted: #acb7ad;
+  --ved-edge: #344139;
+  --ved-accent: #cce85a;
+  --ved-panel: #151d18;
+  color: var(--ved-ink);
+  background: var(--ved-panel);
+  border: 1px solid var(--ved-edge);
+  border-radius: 9px;
+  font: 500 12px/1.4 system-ui, sans-serif;
+}
+
+.ved-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 7px 9px;
+}
+.ved-status { flex: 1 1 210px; overflow-wrap: anywhere; }
+.ved-banner.ved-footer-banner {
+  flex: 0 1 auto; align-self: center; justify-content: flex-end; flex-wrap: nowrap;
+  gap: 6px; min-width: 0; max-width: 65%; padding: 0 4px 0 7px;
+}
+.ved-footer-banner .ved-status { flex: 0 1 auto; min-width: 0; }
+.ved-footer-banner .ved-actions { flex: 0 0 auto; }
+.ved-footer-banner .ved-button { padding: 1px 5px; white-space: nowrap; }
+.ved-banner.ved-bottom-banner {
+  position: fixed; z-index: 44; inset-inline: 8px;
+  bottom: max(6px, env(safe-area-inset-bottom)); box-shadow: 0 4px 16px #0008;
+}
+.ved-actions, .ved-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.ved-banner[data-tone="locked"], .ved-ticket-note[data-tone="locked"] { color: #ffdbaf; border-color: #94643d; background: #302219; }
+.ved-banner[data-tone="ready"], .ved-ticket-note[data-tone="ready"] { color: #ddf58c; border-color: #647d32; }
+[data-ved-tone="locked"] { outline: 1px solid #ce9762; outline-offset: 2px; }
+[data-ved-tone="ready"] { outline: 1px solid #a6c746; outline-offset: 2px; }
+.ved-ticket-note { padding: 6px 8px; margin: 0 0 8px; overflow-wrap: anywhere; }
+.ved-button, .ved-input {
+  border: 1px solid #526252;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: #202b23;
+  color: #edf2e8;
+  font: 600 12px/1.4 system-ui, sans-serif;
+}
+.ved-button { cursor: pointer; }
+.ved-button:hover { background: #334035; }
+.ved-button:focus-visible, .ved-input:focus-visible, .ved-bucket:focus-visible { outline: 2px solid #cce85a; outline-offset: 2px; }
+.ved-presets { width: 100%; display: flex; gap: 6px; }
+.ved-presets button { flex: 1; min-height: 30px; padding-inline: 2px; }
+[data-ved-native-preset], .ved-banner[hidden], .ved-rail[hidden] { display: none !important; }
+.ved-rail {
+  flex: 0 0 272px;
+  width: 272px;
+  max-height: 100%;
+  align-self: stretch;
+  padding: 11px;
+  overflow-y: auto;
+  color-scheme: dark;
+}
+.ved-rail-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 700; }
+.ved-rail .ved-muted { margin: 8px 0; color: var(--ved-muted); }
+.ved-bucket { display: grid; grid-template-columns: minmax(58px, auto) minmax(20px, 1fr) 48px; align-items: center; gap: 6px; min-height: 19px; font-variant-numeric: tabular-nums; }
+.ved-bars { height: 8px; display: flex; border-radius: 2px; background: #263229; overflow: hidden; }
+.ved-long { background: #85cf85; }
+.ved-short { background: #f49082; }
+.ved-total { text-align: right; }
+.ved-settings { border-top: 1px solid var(--ved-edge); margin-top: 9px; padding-top: 8px; }
+.ved-settings summary { cursor: pointer; }
+.ved-settings label, .ved-settings a, .ved-settings input { display: block; margin: 5px 0; width: 100%; }
+.ved-link { color: var(--ved-accent); text-decoration: underline; }
+.ved-floating { position: fixed; z-index: 60; right: 12px; top: 78px; max-height: calc(100dvh - 100px); box-shadow: 0 12px 30px #0008; }
+@media (max-width: 1250px) {
+  .ved-rail { position: fixed; z-index: 60; right: 12px; top: 78px; max-height: calc(100dvh - 100px); box-shadow: 0 12px 30px #0008; }
+}
+
+.ved-ticket-note { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px; }
+.ved-ticket-note [hidden] { display: none !important; }
+
+#tv-chart-container:has(> .ved-chart-heatmap, > .ved-chart-alert-picker) { position: relative; }
+.ved-chart-heatmap { position: absolute; display: block; pointer-events: none; z-index: 2; }
+.ved-chart-heatmap[hidden] { display: none; }
+.ved-settings .ved-overlay-control { display: flex; gap: 6px; align-items: center; }
+.ved-overlay-control input[type="checkbox"] { width: auto; margin: 0; accent-color: #cce85a; }
+
+.ved-presets { align-items: center; flex-wrap: wrap; }
+.ved-preset-buttons { display: flex; width: 100%; gap: 6px; }
+.ved-presets > button { flex: none; margin-left: auto; }
+.ved-danger { border-color: #aa6962; color: #ffd6d1; background: #3b2625; }
+.ved-button:disabled { cursor: default; opacity: 0.55; }
+.ved-close-feedback {
+  position: fixed; z-index: 61; bottom: 36px; left: 68px;
+  width: min(480px, calc(100vw - 84px)); max-height: 35vh; overflow: auto;
+  padding: 6px 66px 6px 8px; border: 1px solid #526252; border-radius: 8px;
+  color: #edf2e8; background: #151d18; box-shadow: 0 8px 24px #0008;
+}
+.ved-close-feedback:has(> .ved-close-status:empty):has(> .ved-close-log[hidden]) { display: none; }
+.ved-close-feedback > button { position: absolute; top: 6px; right: 6px; }
+.ved-close-status:empty { display: none; }
+.ved-dialog {
+  position: fixed; inset: 0; margin: auto; width: min(420px, calc(100vw - 30px));
+  border: 1px solid #526252; border-radius: 10px; padding: 18px; color: #edf2e8;
+  background: #151d18; color-scheme: dark; font: 500 13px/1.5 system-ui, sans-serif;
+}
+.ved-dialog::backdrop { background: #0009; }
+.ved-dialog h2 { margin: 0 0 10px; font-size: 17px; font-weight: 700; }
+.ved-dialog p { margin: 8px 0; }
+.ved-preset-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.ved-preset-fields label { display: grid; gap: 4px; }
+.ved-preset-fields input { width: 100%; }
+.ved-stop-note:empty { display: none; }
+.ved-stop-note { flex-basis: 100%; }
+.ved-dialog label > input[type="number"] { display: block; margin-top: 4px; }
+.ved-close-controls { display: flex; gap: 6px; align-items: center; flex: none; padding: 0 6px; }
+.ved-close-controls button { white-space: nowrap; }
+.ved-close-status { display: block; padding: 3px 8px; font-size: 12px; }
+.ved-close-log:not([hidden]) { padding: 3px 8px 8px; font-size: 12px; }
+.ved-close-log summary { cursor: pointer; width: fit-content; }
+.ved-close-log pre { margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.ved-close-percent { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ved-close-percent input { width: 5rem; }
+.ved-dialog input[type="range"] { width: 100%; margin: 8px 0; accent-color: #85cf85; }
+.ved-chart-total {
+  position: absolute; z-index: 3; pointer-events: none; white-space: nowrap;
+  color: #eff5ef; background: #152019ed; border-radius: 4px; padding: 2px 5px;
+  font: 600 11px/1.4 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+.ved-chart-total[hidden] { display: none; }
+.ved-heatmap-total { margin: 8px 0 0; color: var(--ved-accent); font-weight: 700; }
+.ved-bucket { grid-template-columns: minmax(52px, auto) minmax(12px, 1fr) minmax(67px, auto); }
+
+.ved-account-shortcuts {
+  display: flex; align-items: center; gap: 6px; flex: 0 1 auto;
+  max-width: min(32vw, 420px); min-width: 0; margin-inline: auto; padding-inline: 8px;
+  overflow-x: auto; scrollbar-width: thin;
+}
+.ved-account-shortcuts .ved-button { flex: none; white-space: nowrap; }
+.ved-account-shortcuts [aria-pressed="true"] {
+  color: #ddf58c; border-color: #91aa49; background: #303d22; opacity: 1;
+}
+body.ved-switching-account [role="menu"][data-slot="dropdown-menu-content"],
+[data-ved-shortcut-menu][data-state="closed"] { opacity: 0 !important; }
+.ved-econ {
+  display: flex; flex: 0 0 auto; align-items: stretch; gap: 8px; min-width: 0;
+  box-sizing: border-box; width: 100%; contain: inline-size;
+  padding: 5px 8px; border: 1px solid #3b483e; border-radius: 8px;
+  background: #151d18; color: #edf2e8; font: 500 11px/1.3 system-ui, sans-serif;
+}
+.ved-econ-heading { display: grid; align-content: center; flex: none; white-space: nowrap; }
+.ved-econ-source { color: #d4e4ce; font-weight: 750; text-decoration: none; }
+.ved-econ-status, .ved-econ-empty { color: #b8c5b6; }
+.ved-econ-status.ved-econ-warning { color: #ffadad; }
+.ved-econ-rail {
+  display: flex; flex: 1 1 0; align-items: center; gap: 8px; min-width: 0;
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.ved-econ-event {
+  display: grid; flex: none; gap: 1px; padding: 3px 8px; border: 1px solid #455346;
+  border-radius: 5px; color: #e6eee3; text-decoration: none; white-space: nowrap;
+}
+.ved-econ-event span { color: #c3cec0; }
+.ved-econ-event.ved-econ-soon { background: #42232a; border-color: #98505c; color: #ffe2e2; }
+.ved-econ-event.ved-econ-soon span { color: #ffbdbd; }
+.ved-econ-controls { display: flex; flex: none; align-items: center; gap: 4px; }
+.ved-econ-controls[hidden] { display: none; }
+.ved-econ-button { border: 1px solid #455346; border-radius: 4px; padding: 3px 5px; color: inherit; cursor: pointer; }
+.ved-econ :is(a, button, [tabindex]):focus-visible { outline: 2px solid #d4e4ce; outline-offset: -2px; }
+@media (max-width: 520px) {
+  .ved-econ { gap: 5px; padding-inline: 5px; }
+  .ved-econ-controls { gap: 2px; }
+}
+
+.ved-price-dialog form { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.ved-price-dialog input { flex: 1 1 110px; min-width: 0; }
+.ved-price-dialog ul { margin-block: 8px; max-height: 40vh; overflow-y: auto; }
+.ved-price-dialog li { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-block: 4px; }
+.ved-price-toast {
+  position: fixed; z-index: 70; bottom: 50px; right: 16px; max-width: min(380px, 90vw);
+  padding: 10px 14px; border: 1px solid #91aa49; border-radius: 8px;
+  color: #edf2e8; background: #202b23; font: 600 13px/1.4 system-ui, sans-serif;
+}
+
+.ved-stop-choices, .ved-managed-stop-form { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.ved-managed-stop-form label, .ved-managed-stop-form p { flex-basis: 100%; }
+
+.ved-scale-planner { align-self: flex-start; margin-top: 6px; }
+.ved-scale-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ved-scale-fields input { box-sizing: border-box; width: 100%; }
+.ved-scale-ladder { max-height: 260px; overflow: auto; margin-bottom: 10px; }
+.ved-scale-ladder table { width: 100%; font-variant-numeric: tabular-nums; }
+.ved-scale-ladder th, .ved-scale-ladder td { padding: 3px 8px; text-align: right; }
+
+.ved-chart-alert-fallback { position: fixed; z-index: 2147483647; box-shadow: 0 4px 14px #0009; }
+
+.ved-chart-alert-picker { position: absolute; z-index: 12; top: 52px; right: 74px; }

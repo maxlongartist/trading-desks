@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Vest Eval Desk",
+  "version": "1.6.4",
+  "description": "An in-page account pin, smaller order-size presets, and Hyperliquid liquidation levels for Vest Markets.",
+  "permissions": [
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://node.liqflow.app/*",
+    "https://api.hyperliquid.xyz/*",
+    "https://biquote.io/*",
+    "https://api.tradingeconomics.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://next.vestmarkets.com/*"
+      ],
+      "js": [
+        "vest.js",
+        "chart-axis.js",
+        "chart-favorites.js"
+      ],
+      "css": [
+        "desk.css"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://next.vestmarkets.com/*"
+      ],
+      "js": [
+        "heatmap.js",
+        "calendar-ticker.js",
+        "price-alerts.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Vest Eval Desk \u00b7 Data settings",
+    "default_popup": "data-key.html"
+  },
+  "options_ui": {
+    "page": "data-key.html",
+    "open_in_tab": true
+  }
+}

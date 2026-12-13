@@ -1,0 +1,53 @@
+#lighter-native-stops {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 9px;
+  padding: 9px 10px;
+  border: 1px solid #747d8d65;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  font-size: 12px;
+  line-height: 1.4;
+}
+#lighter-native-stops .lsd-switches { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+#lighter-native-stops button {
+  padding: 4px 8px;
+  border: 1px solid #747d8d90;
+  border-radius: 5px;
+  color: inherit;
+  cursor: pointer;
+}
+#lighter-native-stops button[aria-pressed="true"] { background: #bffc77; color: #182112; border-color: #bffc77; }
+#lighter-native-stops button:focus-visible,
+#lighter-native-stops summary:focus-visible { outline: 2px solid #83aee7; outline-offset: 1px; }
+#lighter-native-stops summary { cursor: pointer; opacity: .82; }
+#lighter-native-stops input {
+  max-width: 70px;
+  margin: 4px;
+  padding: 2px 4px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #747d8d90;
+  border-radius: 4px;
+}
+#lighter-native-stops label { display: inline-block; }
+#lighter-native-stops [role="status"] { opacity: .84; overflow-wrap: anywhere; }
+#lighter-native-stops .lsd-estimates {
+  display: grid;
+  gap: 5px;
+  max-height: 145px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#lighter-native-stops .lsd-estimates[hidden] { display: none; }
+#lighter-native-stops .lsd-estimates li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 8px;
+  padding: 5px 0 0;
+  border-top: 1px solid #747d8d45;
+  font-variant-numeric: tabular-nums;
+}
+#lighter-native-stops .lsd-estimates small { flex-basis: 100%; opacity: .8; }

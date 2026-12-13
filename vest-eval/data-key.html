@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vest Eval Desk · Data settings</title>
+  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="key.css">
+  <script src="data-key.js" defer></script>
+</head>
+<body>
+  <main>
+  <h1>LiqFlow data key</h1>
+  <a href="https://liqflow.app/developers" target="_blank" rel="noopener noreferrer">Get a free LiqFlow data key</a>
+  <form data-key-type="ved-key">
+    <input class="ved-input" type="password" aria-label="LiqFlow data key" placeholder="LiqFlow data key" autocomplete="off" required>
+    <div class="ved-controls">
+      <button class="ved-button" type="submit">Save key</button>
+      <button class="ved-button" id="clear" type="button">Clear key</button>
+    </div>
+    <p role="status"></p>
+  </form>
+  <p>Save your data key here, then return to the Vest heatmap.</p>
+  <hr>
+  <h2>Trading Economics API key</h2>
+  <p>Optional. A saved key makes Trading Economics the preferred calendar. Biquote is free and works without a key.</p>
+  <a href="https://developer.tradingeconomics.com/" target="_blank" rel="noopener noreferrer">Trading Economics developer portal</a>
+  <form data-key-type="ved-calendar-key">
+    <input class="ved-input" type="password" aria-label="Trading Economics API key" placeholder="Trading Economics API key" autocomplete="off" required>
+    <div class="ved-controls">
+      <button class="ved-button" type="submit">Save calendar key</button>
+      <button class="ved-button" type="button">Clear calendar key</button>
+    </div>
+    <p role="status"></p>
+  </form>
+  </main>
+</body>
+</html>

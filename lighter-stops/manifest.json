@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Lighter Stop Desk",
+  "version": "2.0.1",
+  "description": "Global breakeven and trailing stops on the signed-in Lighter trade page.",
+  "host_permissions": [
+    "https://mainnet.zklighter.elliot.ai/*",
+    "https://api.rh.lighter.xyz/*"
+  ],
+  "background": {
+    "service_worker": "market-data.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.lighter.xyz/*",
+        "https://robinhoodchain.lighter.xyz/*"
+      ],
+      "js": [
+        "native-stops.js"
+      ],
+      "css": [
+        "native-stops.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Lighter Stop Desk",
+    "default_popup": "extension.html"
+  }
+}
