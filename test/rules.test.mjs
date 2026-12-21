@@ -108,6 +108,24 @@ test('sizing caps a risk budget that would breach on one stop', () => {
   assert.match(sized.warnings.join(' '), /capped at the headroom/)
 })
 
+test('a negative risk percentage cannot produce a negative size', () => {
+  const sized = computeSize({
+    accountSize: 10000,
+    equity: 10000,
+    entry: 100,
+    stop: 99,
+    riskMode: 'headroom_pct',
+    riskPct: -10,
+    now: NOW,
+  })
+  assert.equal(sized.ok, true)
+  assert.equal(sized.riskPct, 0)
+  assert.equal(sized.riskBudgetUsd, 0)
+  assert.equal(sized.qty, 0)
+  assert.equal(sized.notionalUsd, 0)
+  assert.equal(sized.headroomAfterUsd, 600)
+})
+
 test('sizing refuses a zero-distance stop', () => {
   const sized = computeSize({ accountSize: 10000, equity: 10000, entry: 50, stop: 50, now: NOW })
   assert.equal(sized.ok, false)

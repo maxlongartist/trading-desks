@@ -276,7 +276,7 @@ export function computeSize(raw = {}) {
 
   const perUnitRiskUsd = Math.abs(entry - stop);
   const riskMode = raw.riskMode === 'equity_pct' ? 'equity_pct' : raw.riskMode === 'usd' ? 'usd' : 'headroom_pct';
-  const riskPct = num(raw.riskPct, riskMode === 'equity_pct' ? 0.5 : 20);
+  const riskPct = Math.max(0, num(raw.riskPct, riskMode === 'equity_pct' ? 0.5 : 20));
   const warnings = [];
   const blocked = status.headroomUsd <= 0;
   const availableUsd = Math.max(0, status.headroomUsd);
