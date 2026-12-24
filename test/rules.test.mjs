@@ -187,6 +187,15 @@ test('base symbols strip quote suffixes', () => {
   assert.equal(baseSymbol('SPX'), 'SPX')
 })
 
+test('base symbols strip stacked quote and contract suffixes', () => {
+  assert.equal(baseSymbol('BTC-USDT-PERP'), 'BTC')
+  assert.equal(baseSymbol('HYPE-USD-PERP'), 'HYPE')
+  assert.equal(baseSymbol('XRP-USDT-PERP'), 'XRP')
+  assert.equal(baseSymbol('USDT'), 'USDT')
+  assert.equal(baseSymbol('PERP'), 'PERP')
+  assert.equal(checkRules({ funded: true, symbol: 'XRP-USDT-PERP' }).ok, false)
+})
+
 test('rule checks block funded-account violations and pass clean setups', () => {
   const blocked = checkRules({ funded: true, symbol: 'XRP', usesApi: true, fundedAccounts: 11 })
   assert.equal(blocked.ok, false)

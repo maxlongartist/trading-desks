@@ -83,9 +83,18 @@ function round(value, digits = 2) {
 
 /** Uppercase base ticker: "hype-usdt" and "XRPUSD" become "HYPE" and "XRP". */
 export function baseSymbol(symbol) {
-  const compact = String(symbol ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  for (const suffix of ['USDT', 'USDC', 'PERP', 'USD']) {
-    if (compact.endsWith(suffix) && compact.length > suffix.length) return compact.slice(0, -suffix.length);
+  let compact = String(symbol ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const suffixes = ['USDT', 'USDC', 'PERP', 'USD'];
+  let stripped = true;
+  while (stripped) {
+    stripped = false;
+    for (const suffix of suffixes) {
+      if (compact.endsWith(suffix) && compact.length > suffix.length) {
+        compact = compact.slice(0, -suffix.length);
+        stripped = true;
+        break;
+      }
+    }
   }
   return compact;
 }
